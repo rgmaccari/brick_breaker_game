@@ -1,11 +1,11 @@
 import 'package:brick_breaker_game/src/brick_breaker_game.dart';
-import 'package:brick_breaker_game/src/components/components.dart';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
 import 'package:flutter/material.dart';
 
 import 'bat.dart';
+import 'brick.dart';
 import 'play_area.dart';
 
 class Ball extends CircleComponent with CollisionCallbacks, HasGameReference<BrickBreakerGame> {
@@ -24,7 +24,6 @@ class Ball extends CircleComponent with CollisionCallbacks, HasGameReference<Bri
        );
 
   final Vector2 velocity;
-
   final double difficultyModifier;
 
   @override

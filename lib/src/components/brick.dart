@@ -1,5 +1,4 @@
 import 'package:brick_breaker_game/src/brick_breaker_game.dart';
-import 'package:brick_breaker_game/src/components/ball.dart';
 import 'package:brick_breaker_game/src/components/components.dart';
 import 'package:brick_breaker_game/src/config.dart';
 import 'package:flame/collisions.dart';
@@ -22,7 +21,6 @@ class Brick extends RectangleComponent with CollisionCallbacks, HasGameReference
     if(game.world.children.query<Brick>().length == 1){
       game.world.removeAll(game.world.children.query<Ball>());
       game.world.removeAll(game.world.children.query<Bat>());
-
     }
   }
 }
