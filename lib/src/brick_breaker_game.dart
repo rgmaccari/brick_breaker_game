@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
@@ -33,7 +32,7 @@ class BrickBreakerGame extends FlameGame with HasCollisionDetection, KeyboardEve
     world.add(PlayArea());
 
     world.add(
-      Ball(                                                     
+      Ball(
         radius: ballRadius,
         position: size / 2,
         velocity: Vector2(
@@ -49,16 +48,16 @@ class BrickBreakerGame extends FlameGame with HasCollisionDetection, KeyboardEve
     debugMode = true;
   }
 
-    @override
-    KeyEventResult onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keyPressed){
-      super.onKeyEvent(event, keyPressed);
-      switch(event.logicalKey){
-        case LogicalKeyboardKey.arrowLeft:
-          world.children.query<Bat>().first.moveBy(-batStep);
-        case LogicalKeyboardKey.arrowRight:
-          world.children.query<Bat>().first.moveBy(batStep);
-      }
-
-      return KeyEventResult.handled;
+  @override
+  KeyEventResult onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed){
+    super.onKeyEvent(event, keysPressed);
+    switch (event.logicalKey){
+      case LogicalKeyboardKey.arrowLeft:
+        world.children.query<Bat>().first.moveBy(-batStep);
+      case LogicalKeyboardKey.arrowRight:
+        world.children.query<Bat>().first.moveBy(batStep);
     }
+
+    return KeyEventResult.handled;
+  }
 }
